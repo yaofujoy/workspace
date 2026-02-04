@@ -1,0 +1,175 @@
+GAMS 52.4.0  d810124c Jan 14, 2026          WEX-WEI x86 64bit/MS Windows - 01/26/26 15:34:33 Page 1
+G e n e r a l   A l g e b r a i c   M o d e l i n g   S y s t e m
+C o m p i l a t i o n
+
+
+   1  *家具利润最大模型
+   2  *定义正变量：x1=椅子数量，x2=桌子数量
+   3  positive Variables x1,x2;
+   4  *定义目标函数变量
+   5  Variable obj;
+   6  *声明方程
+   7  Equation obj_eq,wood_constr,labor_constr;
+   8  *目标函数：最大利润 30*x1+50*x2
+   9  obj_eq ..obj =e= 30*x1+50*x2;
+  10   
+  11  *木材约束 ：x1+2x2 <=60
+  12  wood_constr..x1+2*x2 =l=60;
+  13   
+  14  *工时约束：x1+x2<=40
+  15  labor_constr..x1+x2=l=40;
+  16  *声明模型，包含所有方程
+  17  Model furniture_model /all/;
+  18  *指定模型包含方程范围
+  19  * 求解模型，LP线性规划，最大化里利润obj
+  20  Solve furniture_model using LP maximizing obj;
+  21   
+  22  *输出最优化解：.l为变量最优值
+  23  Display x1.l, x2.l, obj.l;
+  24  * Display后加逗号，更易读
+  25   
+
+
+COMPILATION TIME     =        0.000 SECONDS      2 MB  52.4.0 d810124c WEX-WEI
+GAMS 52.4.0  d810124c Jan 14, 2026          WEX-WEI x86 64bit/MS Windows - 01/26/26 15:34:33 Page 2
+G e n e r a l   A l g e b r a i c   M o d e l i n g   S y s t e m
+Equation Listing    SOLVE furniture_model Using LP From line 20
+
+
+---- obj_eq  =E=  
+
+obj_eq..  - 30*x1 - 50*x2 + obj =E= 0 ; (LHS = 0)
+     
+
+---- wood_constr  =L=  
+
+wood_constr..  x1 + 2*x2 =L= 60 ; (LHS = 0)
+     
+
+---- labor_constr  =L=  
+
+labor_constr..  x1 + x2 =L= 40 ; (LHS = 0)
+     
+GAMS 52.4.0  d810124c Jan 14, 2026          WEX-WEI x86 64bit/MS Windows - 01/26/26 15:34:33 Page 3
+G e n e r a l   A l g e b r a i c   M o d e l i n g   S y s t e m
+Column Listing      SOLVE furniture_model Using LP From line 20
+
+
+---- x1  
+
+x1
+                (.LO, .L, .UP, .M = 0, 0, +INF, 0)
+      -30       obj_eq
+        1       wood_constr
+        1       labor_constr
+
+
+---- x2  
+
+x2
+                (.LO, .L, .UP, .M = 0, 0, +INF, 0)
+      -50       obj_eq
+        2       wood_constr
+        1       labor_constr
+
+
+---- obj  
+
+obj
+                (.LO, .L, .UP, .M = -INF, 0, +INF, 0)
+        1       obj_eq
+
+GAMS 52.4.0  d810124c Jan 14, 2026          WEX-WEI x86 64bit/MS Windows - 01/26/26 15:34:33 Page 4
+G e n e r a l   A l g e b r a i c   M o d e l i n g   S y s t e m
+Range Statistics    SOLVE furniture_model Using LP From line 20
+
+
+RANGE STATISTICS (ABSOLUTE NON-ZERO FINITE VALUES)
+
+RHS       [min, max] : [ 4.000E+01, 6.000E+01] - Zero values observed as well
+Bound     [min, max] : [        NA,        NA] - Zero values observed as well
+Matrix    [min, max] : [ 1.000E+00, 5.000E+01]
+
+GAMS 52.4.0  d810124c Jan 14, 2026          WEX-WEI x86 64bit/MS Windows - 01/26/26 15:34:33 Page 5
+G e n e r a l   A l g e b r a i c   M o d e l i n g   S y s t e m
+Model Statistics    SOLVE furniture_model Using LP From line 20
+
+
+MODEL STATISTICS
+
+BLOCKS OF EQUATIONS           3     SINGLE EQUATIONS            3
+BLOCKS OF VARIABLES           3     SINGLE VARIABLES            3
+NON ZERO ELEMENTS             7
+
+
+GENERATION TIME      =        0.234 SECONDS      3 MB  52.4.0 d810124c WEX-WEI
+GAMS 52.4.0  d810124c Jan 14, 2026          WEX-WEI x86 64bit/MS Windows - 01/26/26 15:34:33 Page 6
+G e n e r a l   A l g e b r a i c   M o d e l i n g   S y s t e m
+Solution Report     SOLVE furniture_model Using LP From line 20
+
+
+               S O L V E      S U M M A R Y
+
+     MODEL   furniture_model     OBJECTIVE  obj
+     TYPE    LP                  DIRECTION  MAXIMIZE
+     SOLVER  CPLEX               FROM LINE  20
+
+**** SOLVER STATUS     1 Normal Completion
+**** MODEL STATUS      1 Optimal
+**** OBJECTIVE VALUE             1600.0000
+
+ RESOURCE USAGE, LIMIT          0.000 10000000000.000
+ ITERATION COUNT, LIMIT         2    2147483647
+*** This solver runs with a demo license. No commercial use.
+--- GMO setup time: 0.00s
+--- GMO memory 0.50 Mb (peak 0.50 Mb)
+--- Dictionary memory 0.00 Mb
+--- Cplex 22.1.2.0 link memory 0.00 Mb (peak 0.00 Mb)
+--- Starting Cplex
+
+
+--- LP status (1): optimal.
+--- Cplex Time: 0.00sec (det. 0.00 ticks)
+
+
+Optimal solution found
+Objective:         1600.000000
+
+
+                           LOWER          LEVEL          UPPER         MARGINAL
+
+---- EQU obj_eq              .              .              .             1.0000      
+---- EQU wood_cons~        -INF           60.0000        60.0000        20.0000      
+---- EQU labor_con~        -INF           40.0000        40.0000        10.0000      
+
+                           LOWER          LEVEL          UPPER         MARGINAL
+
+---- VAR x1                  .            20.0000        +INF             .          
+---- VAR x2                  .            20.0000        +INF             .          
+---- VAR obj               -INF         1600.0000        +INF             .          
+
+
+**** REPORT SUMMARY :        0     NONOPT
+                             0 INFEASIBLE
+                             0  UNBOUNDED
+GAMS 52.4.0  d810124c Jan 14, 2026          WEX-WEI x86 64bit/MS Windows - 01/26/26 15:34:33 Page 7
+G e n e r a l   A l g e b r a i c   M o d e l i n g   S y s t e m
+E x e c u t i o n
+
+
+----     23 VARIABLE x1.L                  =       20.000  
+            VARIABLE x2.L                  =       20.000  
+            VARIABLE obj.L                 =     1600.000  
+
+
+EXECUTION TIME       =        0.734 SECONDS      3 MB  52.4.0 d810124c WEX-WEI
+
+
+USER: GAMS Demo, for EULA and demo limitations see   G251112+0003Cc-GEN
+      https://www.gams.com/latest/docs/UG%5FLicense.html         DC0000
+
+
+**** FILE SUMMARY
+
+Input      F:\Users\joy\Documents\GAMS\Studio\workspace\day1_test.gms
+Output     F:\Users\joy\Documents\GAMS\Studio\workspace\day1_test.lst

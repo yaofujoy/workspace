@@ -1,0 +1,11 @@
+B 3 C o m p i l a t i o n
+B 68 Range Statistics    SOLVE factory_nlp Using MINLP From line 57
+B 79 Model Statistics    SOLVE factory_nlp Using MINLP From line 57
+B 93 Solution Report     SOLVE factory_nlp Using MINLP From line 57
+F 472 obj_func
+F 476 res_con
+G 484 x
+G 495 z
+B 506 E x e c u t i o n
+I 506 x
+I 513 z

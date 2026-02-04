@@ -1,0 +1,22 @@
+B 3 C o m p i l a t i o n
+B 36 Equation Listing    SOLVE furniture_model Using LP From line 20
+D 39 obj_eq
+D 44 wood_constr
+D 49 labor_constr
+B 55 Column Listing      SOLVE furniture_model Using LP From line 20
+E 58 x1
+E 67 x2
+E 76 obj
+B 84 Range Statistics    SOLVE furniture_model Using LP From line 20
+B 95 Model Statistics    SOLVE furniture_model Using LP From line 20
+B 108 Solution Report     SOLVE furniture_model Using LP From line 20
+F 141 obj_eq
+F 142 wood_constr
+F 143 labor_constr
+G 147 x1
+G 148 x2
+G 149 obj
+B 157 E x e c u t i o n
+I 159 x1
+I 160 x2
+I 161 obj

@@ -1,0 +1,60 @@
+GAMS 52.4.0  d810124c Jan 14, 2026          WEX-WEI x86 64bit/MS Windows - 01/27/26 23:49:05 Page 1
+G e n e r a l   A l g e b r a i c   M o d e l i n g   S y s t e m
+C o m p i l a t i o n
+
+
+   2   
+   3  Set
+   4      i   "产品"   / chair, desk, cabinet, shelf /;
+   5   
+   6  Parameter
+   7      base_profit(i)  "从Excel读进来的基础利润";
+   8   
+   9  * --- 核心步骤：读取 Excel ---
+  10   
+  11  * 1. 调用 gdxxrw 工具，把 Excel 转成 GDX 文件
+  12  * par=base_profit 表示读取参数
+  13  * rng=Sheet1!A2:B5 表示读取 Excel 的范围 (A2到B5)
+  14  * rdim=1 表示第一列(A列)是索引(Set i)
+  15  * cdim=0 表示没有列标题
+  17   
+  18  * 2. 检查有没有转换成功（如果报错，通常是因为Excel没关）
+  20   
+  21  * 3. 把 GDX 文件加载到 GAMS 代码里
+GDXIN   F:\Users\joy\Documents\GAMS\Studio\workspace\data.gdx
+--- LOAD  base_profit = 1:base_profit
+  25   
+  26  * --- 测试是否读取成功 ---
+  27  Display base_profit;
+GAMS 52.4.0  d810124c Jan 14, 2026          WEX-WEI x86 64bit/MS Windows - 01/27/26 23:49:05 Page 2
+G e n e r a l   A l g e b r a i c   M o d e l i n g   S y s t e m
+Include File Summary
+
+
+   SEQ   GLOBAL TYPE      PARENT   LOCAL  INCLVL  FILENAME
+
+     1        1 INPUT          0       0       0  F:\Users\joy\Documents\GAMS\Studio\workspace\�Ҿ�4.0.gms
+     2       16 CALL           1      16       0  gdxxrw data.xlsx par=base_profit rng=Sheet2!A2:B5 rdim=1 cdim=0
+     3       22 GDXIN          1      22       0  F:\Users\joy\Documents\GAMS\Studio\workspace\data.gdx
+
+
+COMPILATION TIME     =        0.578 SECONDS      3 MB  52.4.0 d810124c WEX-WEI
+GAMS 52.4.0  d810124c Jan 14, 2026          WEX-WEI x86 64bit/MS Windows - 01/27/26 23:49:05 Page 3
+G e n e r a l   A l g e b r a i c   M o d e l i n g   S y s t e m
+E x e c u t i o n
+
+
+----     27 PARAMETER base_profit  从Excel读进来的基础利润
+
+chair   45.000,    desk    60.000,    cabinet 80.000,    shelf   40.000
+
+
+
+USER: GAMS Demo, for EULA and demo limitations see   G251112+0003Cc-GEN
+      https://www.gams.com/latest/docs/UG%5FLicense.html         DC0000
+
+
+**** FILE SUMMARY
+
+Input      F:\Users\joy\Documents\GAMS\Studio\workspace\�Ҿ�4.0.gms
+Output     F:\Users\joy\Documents\GAMS\Studio\workspace\�Ҿ�4.0.lst

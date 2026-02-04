@@ -1,0 +1,1036 @@
+
+--- Job �Ҿ�3.0.gms Start 01/27/26 23:14:17 52.4.0 d810124c WEX-WEI x86 64bit/MS Windows
+--- Applying:
+    D:\Software\GAMS\52\gmsprmNT.txt
+--- GAMS Parameters defined
+    Input F:\Users\joy\Documents\GAMS\Studio\workspace\�Ҿ�3.0.gms
+    PageSize 0
+    ScrDir F:\Users\joy\Documents\GAMS\Studio\workspace\225a\
+    SysDir D:\Software\GAMS\52\
+    LogOption 3
+    AppendLog 1
+    ErrMsg 1
+    ErrorLog 99
+    IDE 1
+    LstTitleLeftAligned 1
+Licensee: GAMS Demo, for EULA and demo limitations see   G251112+0003Cc-GEN
+          https://www.gams.com/latest/docs/UG%5FLicense.html         DC0000
+          D:\Software\GAMS\52\gamslice.txt
+          c477a4c4-8ac0-401f
+          v:2                                                              
+          Demo license for demonstration and instructional purposes only
+System information: 16 physical cores and 32 Gb physical memory detected
+GAMS 52.4.0   Copyright (C) 1987-2026 GAMS Development. All rights reserved
+--- Starting compilation
+--- �Ҿ�3.0.gms(58) 3 Mb
+--- Starting execution: elapsed 0:00:00.009
+--- �Ҿ�3.0.gms(53) 4 Mb
+--- Generating MINLP model factory_nlp
+--- �Ҿ�3.0.gms(57) 6 Mb
+---   4 rows  5 columns  16 non-zeroes
+---   22 nl-code  4 nl-non-zeroes
+---   4 discrete-columns
+--- Range statistics (absolute non-zero finite values)
+--- RHS       [min, max] : [ 5.000E+01, 1.000E+02] - Zero values observed as well
+--- Bound     [min, max] : [        NA,        NA] - Zero values observed as well
+--- Matrix    [min, max] : [ 1.000E+00, 3.600E+02]
+--- �Ҿ�3.0.gms(57) 4 Mb
+--- Executing DICOPT (Solvelink=2): elapsed 0:00:00.014
+-------------------------------------------------------------------------------
+Dicopt 2         52.4.0 d810124c Jan 14, 2026          WEI x86 64bit/MS Window
+-------------------------------------------------------------------------------
+*** This solver runs with a demo license. No commercial use.
+--- WARNING: 4 missing bounds on discrete variables.
+---   In an integer cut, DICOPT will assume a bound of +/-1.000000e+04.
+---   You can change this value by setting the option 'infbnd'.
+--- DICOPT: Starting major iteration 1
+--- DICOPT: Setting up first (relaxed) NLP.
+
+CONOPT 4         52.4.0 d810124c Jan 14, 2026          WEI x86 64bit/MS Window
+
+--- *** This solver runs with a demo license. No commercial use.
+ 
+ 
+    C O N O P T   version 4.39.0
+    Copyright (C) GAMS Software GmbH
+                  GAMS Development Corporation
+ 
+    Will use up to 4 threads.
+ 
+ 
+    The user model has 4 constraints and 5 variables
+    with 16 Jacobian elements, 4 of which are nonlinear.
+    The Hessian of the Lagrangian has 4 elements on the diagonal,
+    0 elements below the diagonal, and 4 nonlinear variables.
+ 
+    Iter Phase   Ninf   Infeasibility   RGmax      NSB   Step  InItr MX OK
+       0   0          5.9677000000E+05 (Input point)
+ 
+    The post-triangular part of the model has 1 constraints and variables.
+ 
+    Preprocessed model has 3 constraints and 4 variables
+    with 11 Jacobian elements, 0 of which are nonlinear.
+ 
+    Iter Phase   Ninf   Infeasibility   RGmax      NSB   Step  InItr MX OK
+                      5.5500000000E+02 (Full preprocessed model)
+                      9.8177083333E+00 (After scaling)
+                      0.0000000000E+00 (After adjusting individual variables)
+ 
+ ** Feasible solution. Value of objective =    2360.00000000
+ 
+    Iter Phase   Ninf     Objective     RGmax      NSB   Step  InItr MX OK
+       1   3          2.6000000000E+03 1.2E+03       2 1.0E+00     2 T  T
+       4   4          2.6090178571E+03 1.1E-13       2
+ 
+ ** Optimal solution. Reduced gradient less than tolerance.
+ 
+--- DICOPT: Setting up first MIP
+
+IBM ILOG CPLEX   52.4.0 d810124c Jan 14, 2026          WEI x86 64bit/MS Window
+
+*** This solver runs with a demo license. No commercial use.
+--- GMO setup time: 0.00s
+--- GMO memory 0.50 Mb (peak 0.50 Mb)
+--- Dictionary memory 0.00 Mb
+--- Cplex 22.1.2.0 link memory 0.00 Mb (peak 0.00 Mb)
+--- Starting Cplex
+
+Version identifier: 22.1.2.0 | 2024-11-25 | 0edbb82fd
+CPXPARAM_Advance                                 0
+CPXPARAM_Simplex_Display                         2
+CPXPARAM_MIP_Display                             4
+CPXPARAM_MIP_Pool_Capacity                       0
+CPXPARAM_TimeLimit                               9999999999.9839993
+CPXPARAM_MIP_Tolerances_AbsMIPGap                0
+CPXPARAM_MIP_Tolerances_MIPGap                   0
+Generic callback                                 0x50
+Found incumbent of value 2609.017857 after 0.00 sec. (0.00 ticks)
+Tried aggregator 1 time.
+MIP Presolve eliminated 1 rows and 4 columns.
+Reduced MIP has 3 rows, 4 columns, and 11 nonzeros.
+Reduced MIP has 0 binaries, 4 generals, 0 SOSs, and 0 indicators.
+Presolve time = 0.00 sec. (0.01 ticks)
+Tried aggregator 1 time.
+Reduced MIP has 3 rows, 4 columns, and 11 nonzeros.
+Reduced MIP has 0 binaries, 4 generals, 0 SOSs, and 0 indicators.
+Presolve time = 0.00 sec. (0.00 ticks)
+MIP emphasis: balance optimality and feasibility.
+MIP search method: dynamic search.
+Parallel mode: deterministic, using up to 24 threads.
+Parallel mode: deterministic, using up to 4 threads for parallel tasks at root LP.
+Tried aggregator 1 time.
+No LP presolve or aggregator reductions.
+Presolve time = 0.00 sec. (0.00 ticks)
+
+Iteration      Dual Objective            In Variable           Out Variable
+     1            3009.017857               x(shelf)    res_con(wood) slack
+     2            3007.589286             x(cabinet)   res_con(labor) slack
+     3            2609.017857    res_con(wood) slack               x(shelf)
+     4            2609.017857                x(desk)             x(cabinet)
+Root relaxation solution time = 0.00 sec. (0.01 ticks)
+
+        Nodes                                         Cuts/
+   Node  Left     Objective  IInf  Best Integer    Best Bound    ItCnt     Gap
+
+*     0+    0                         2609.0179     7965.6607           205.31%
+Found incumbent of value 2609.017857 after 0.00 sec. (0.02 ticks)
+      0     0        cutoff           2609.0179     2609.0179        4    0.00%
+      0     0        cutoff           2609.0179     2609.0179        4    0.00%
+Elapsed time = 0.00 sec. (0.03 ticks, tree = 0.01 MB)
+
+Root node processing (before b&c):
+  Real time             =    0.00 sec. (0.03 ticks)
+Parallel b&c, 24 threads:
+  Real time             =    0.00 sec. (0.00 ticks)
+  Sync time (average)   =    0.00 sec.
+  Wait time (average)   =    0.00 sec.
+                          ------------
+Total (root+branch&cut) =    0.00 sec. (0.03 ticks)
+
+--- MIP status (101): integer optimal solution.
+--- Cplex Time: 0.01sec (det. 0.03 ticks)
+
+--- Returning a primal only solution to GAMS (marginals all set to NA).
+--- Fixing integer variables and solving final LP...
+
+Version identifier: 22.1.2.0 | 2024-11-25 | 0edbb82fd
+CPXPARAM_Advance                                 2
+CPXPARAM_Simplex_Display                         2
+CPXPARAM_MIP_Display                             4
+CPXPARAM_MIP_Pool_Capacity                       0
+CPXPARAM_TimeLimit                               9999999999.9839993
+CPXPARAM_MIP_Tolerances_AbsMIPGap                0
+CPXPARAM_MIP_Tolerances_MIPGap                   0
+Tried aggregator 1 time.
+LP Presolve eliminated 4 rows and 8 columns.
+All rows and columns eliminated.
+Presolve time = 0.00 sec. (0.00 ticks)
+
+--- Fixed MIP status (1): optimal.
+--- Cplex Time: 0.00sec (det. 0.00 ticks)
+
+
+Proven optimal solution
+MIP Solution:         2609.017857    (4 iterations, 0 nodes)
+Final Solve:          2609.017857    (0 iterations)
+
+Best possible:        2609.017857
+Absolute gap:            0.000000
+Relative gap:            0.000000
+
+--- DICOPT: Starting major iteration 2
+--- DICOPT: Setting up next NLP
+
+CONOPT 4         52.4.0 d810124c Jan 14, 2026          WEI x86 64bit/MS Window
+
+--- *** This solver runs with a demo license. No commercial use.
+ 
+ 
+    C O N O P T   version 4.39.0
+    Copyright (C) GAMS Software GmbH
+                  GAMS Development Corporation
+ 
+    Will use up to 4 threads.
+ 
+ 
+    The user model has 4 constraints and 5 variables
+    with 16 Jacobian elements, 4 of which are nonlinear.
+ 
+    Iter Phase   Ninf   Infeasibility   RGmax      NSB   Step  InItr MX OK
+       0   0          2.8901785714E+02 (Input point)
+ 
+    The pre-triangular part of the model has 4 constraints and 5 variables.
+ 
+    Preprocessed model is empty.
+ 
+    Iter Phase   Ninf   Infeasibility   RGmax      NSB   Step  InItr MX OK
+                      0.0000000000E+00 (Full preprocessed model)
+                      0.0000000000E+00 (After scaling)
+ 
+ ** Feasible solution. Value of objective =    2320.00000000
+ 
+    Iter Phase   Ninf     Objective     RGmax      NSB   Step  InItr MX OK
+       1   4          2.3200000000E+03 0.0E+00       0
+ 
+ ** Optimal solution. Reduced gradient less than tolerance.
+ 
+--- DICOPT: Checking convergence
+--- DICOPT: Setting up next MIP
+--- GMO Resort Time 0ms
+--- DICOPT: Log File:
+ Major Major     Objective    CPU time  Itera- Evaluation Solver
+ Step  Iter       Function     (Sec)    tions   Errors
+  NLP    1      2609.01786      0.02        4      0      conopt
+  MIP    1      2609.01786      0.01        4      0      cplex
+  NLP    2      2320.00000<     0.00        1      0      conopt
+
+IBM ILOG CPLEX   52.4.0 d810124c Jan 14, 2026          WEI x86 64bit/MS Window
+
+*** This solver runs with a demo license. No commercial use.
+--- GMO setup time: 0.00s
+--- GMO memory 0.50 Mb (peak 0.50 Mb)
+--- Dictionary memory 0.00 Mb
+--- Cplex 22.1.2.0 link memory 0.00 Mb (peak 0.00 Mb)
+--- Starting Cplex
+
+Version identifier: 22.1.2.0 | 2024-11-25 | 0edbb82fd
+CPXPARAM_Advance                                 0
+CPXPARAM_Simplex_Display                         2
+CPXPARAM_MIP_Display                             4
+CPXPARAM_MIP_Pool_Capacity                       0
+CPXPARAM_TimeLimit                               9999999999.9689999
+CPXPARAM_MIP_Tolerances_AbsMIPGap                0
+CPXPARAM_MIP_Tolerances_MIPGap                   0
+Generic callback                                 0x50
+Tried aggregator 2 times.
+MIP Presolve eliminated 2 rows and 5 columns.
+MIP Presolve modified 2 coefficients.
+Aggregator did 2 substitutions.
+Reduced MIP has 5 rows, 6 columns, and 20 nonzeros.
+Reduced MIP has 0 binaries, 4 generals, 0 SOSs, and 0 indicators.
+Presolve time = 0.00 sec. (0.03 ticks)
+Found incumbent of value 477.589286 after 0.00 sec. (0.03 ticks)
+Tried aggregator 1 time.
+Reduced MIP has 5 rows, 6 columns, and 20 nonzeros.
+Reduced MIP has 0 binaries, 4 generals, 0 SOSs, and 0 indicators.
+Presolve time = 0.00 sec. (0.01 ticks)
+MIP emphasis: balance optimality and feasibility.
+MIP search method: dynamic search.
+Parallel mode: deterministic, using up to 24 threads.
+Parallel mode: deterministic, using up to 4 threads for parallel tasks at root LP.
+Tried aggregator 1 time.
+No LP presolve or aggregator reductions.
+Presolve time = 0.00 sec. (0.00 ticks)
+Initializing dual steep norms . . .
+
+Iteration      Dual Objective            In Variable           Out Variable
+     1            2609.017857             x(cabinet)   res_con(labor) slack
+     2            2609.017857                x(desk)             x(cabinet)
+     3            2609.017857               x(chair)               makeupJ8
+Root relaxation solution time = 0.00 sec. (0.01 ticks)
+
+        Nodes                                         Cuts/
+   Node  Left     Objective  IInf  Best Integer    Best Bound    ItCnt     Gap
+
+*     0+    0                          477.5893     7965.6607              --- 
+Found incumbent of value 477.589286 after 0.00 sec. (0.05 ticks)
+      0     0     2609.0179     2      477.5893     2609.0179        3  446.29%
+*     0+    0                         2592.0000     2609.0179             0.66%
+Found incumbent of value 2592.000000 after 0.00 sec. (0.07 ticks)
+*     0+    0                         2609.0179     2609.0179             0.00%
+Found incumbent of value 2609.017857 after 0.00 sec. (0.08 ticks)
+      0     0        cutoff           2609.0179     2609.0179        3    0.00%
+Elapsed time = 0.00 sec. (0.08 ticks, tree = 0.01 MB)
+
+Root node processing (before b&c):
+  Real time             =    0.00 sec. (0.08 ticks)
+Parallel b&c, 24 threads:
+  Real time             =    0.00 sec. (0.00 ticks)
+  Sync time (average)   =    0.00 sec.
+  Wait time (average)   =    0.00 sec.
+                          ------------
+Total (root+branch&cut) =    0.00 sec. (0.08 ticks)
+
+--- MIP status (101): integer optimal solution.
+--- Cplex Time: 0.00sec (det. 0.08 ticks)
+
+--- Returning a primal only solution to GAMS (marginals all set to NA).
+--- Fixing integer variables and solving final LP...
+
+Version identifier: 22.1.2.0 | 2024-11-25 | 0edbb82fd
+CPXPARAM_Advance                                 2
+CPXPARAM_Simplex_Display                         2
+CPXPARAM_MIP_Display                             4
+CPXPARAM_MIP_Pool_Capacity                       0
+CPXPARAM_TimeLimit                               9999999999.9689999
+CPXPARAM_MIP_Tolerances_AbsMIPGap                0
+CPXPARAM_MIP_Tolerances_MIPGap                   0
+Tried aggregator 1 time.
+LP Presolve eliminated 7 rows and 11 columns.
+Aggregator did 2 substitutions.
+All rows and columns eliminated.
+Presolve time = 0.00 sec. (0.01 ticks)
+
+--- Fixed MIP status (1): optimal.
+--- Cplex Time: 0.00sec (det. 0.01 ticks)
+
+
+Proven optimal solution
+MIP Solution:         2609.017857    (3 iterations, 0 nodes)
+Final Solve:          2609.017857    (0 iterations)
+
+Best possible:        2609.017857
+Absolute gap:            0.000000
+Relative gap:            0.000000
+
+--- DICOPT: Starting major iteration 3
+--- DICOPT: Setting up next NLP
+
+CONOPT 4         52.4.0 d810124c Jan 14, 2026          WEI x86 64bit/MS Window
+
+--- *** This solver runs with a demo license. No commercial use.
+ 
+ 
+    C O N O P T   version 4.39.0
+    Copyright (C) GAMS Software GmbH
+                  GAMS Development Corporation
+ 
+    Will use up to 4 threads.
+ 
+ 
+    The user model has 4 constraints and 5 variables
+    with 16 Jacobian elements, 4 of which are nonlinear.
+ 
+    Iter Phase   Ninf   Infeasibility   RGmax      NSB   Step  InItr MX OK
+       0   0          6.4017857143E+01 (Input point)
+ 
+    The pre-triangular part of the model has 4 constraints and 5 variables.
+ 
+    Preprocessed model is empty.
+ 
+    Iter Phase   Ninf   Infeasibility   RGmax      NSB   Step  InItr MX OK
+                      0.0000000000E+00 (Full preprocessed model)
+                      0.0000000000E+00 (After scaling)
+ 
+ ** Feasible solution. Value of objective =    2545.00000000
+ 
+    Iter Phase   Ninf     Objective     RGmax      NSB   Step  InItr MX OK
+       1   4          2.5450000000E+03 0.0E+00       0
+ 
+ ** Optimal solution. Reduced gradient less than tolerance.
+ 
+--- DICOPT: Checking convergence
+--- DICOPT: Setting up next MIP
+--- GMO Resort Time 0ms
+--- DICOPT: Log File:
+ Major Major     Objective    CPU time  Itera- Evaluation Solver
+ Step  Iter       Function     (Sec)    tions   Errors
+  NLP    1      2609.01786      0.02        4      0      conopt
+  MIP    1      2609.01786      0.01        4      0      cplex
+  NLP    2      2320.00000<     0.00        1      0      conopt
+  MIP    2      2609.01786      0.00        3      0      cplex
+  NLP    3      2545.00000<     0.00        1      0      conopt
+
+IBM ILOG CPLEX   52.4.0 d810124c Jan 14, 2026          WEI x86 64bit/MS Window
+
+*** This solver runs with a demo license. No commercial use.
+--- GMO setup time: 0.00s
+--- GMO memory 0.50 Mb (peak 0.50 Mb)
+--- Dictionary memory 0.00 Mb
+--- Cplex 22.1.2.0 link memory 0.00 Mb (peak 0.00 Mb)
+--- Starting Cplex
+
+Version identifier: 22.1.2.0 | 2024-11-25 | 0edbb82fd
+CPXPARAM_Advance                                 0
+CPXPARAM_Simplex_Display                         2
+CPXPARAM_MIP_Display                             4
+CPXPARAM_MIP_Pool_Capacity                       0
+CPXPARAM_TimeLimit                               9999999999.9689999
+CPXPARAM_MIP_Tolerances_AbsMIPGap                0
+CPXPARAM_MIP_Tolerances_MIPGap                   0
+Generic callback                                 0x50
+Tried aggregator 2 times.
+MIP Presolve eliminated 2 rows and 6 columns.
+MIP Presolve modified 4 coefficients.
+Aggregator did 2 substitutions.
+Reduced MIP has 13 rows, 13 columns, and 45 nonzeros.
+Reduced MIP has 2 binaries, 4 generals, 0 SOSs, and 0 indicators.
+Presolve time = 0.00 sec. (0.05 ticks)
+Found incumbent of value 477.589286 after 0.00 sec. (0.06 ticks)
+Probing fixed 0 vars, tightened 2 bounds.
+Probing time = 0.00 sec. (0.00 ticks)
+Tried aggregator 1 time.
+Detecting symmetries...
+MIP Presolve modified 2 coefficients.
+Reduced MIP has 13 rows, 13 columns, and 45 nonzeros.
+Reduced MIP has 2 binaries, 4 generals, 0 SOSs, and 0 indicators.
+Presolve time = 0.00 sec. (0.02 ticks)
+Probing time = 0.00 sec. (0.00 ticks)
+MIP emphasis: balance optimality and feasibility.
+MIP search method: dynamic search.
+Parallel mode: deterministic, using up to 24 threads.
+Parallel mode: deterministic, using up to 4 threads for parallel tasks at root LP.
+Tried aggregator 1 time.
+Aggregator did 2 substitutions.
+Reduced LP has 11 rows, 11 columns, and 41 nonzeros.
+Presolve time = 0.00 sec. (0.01 ticks)
+Initializing dual steep norms . . .
+
+Iteration      Dual Objective            In Variable           Out Variable
+     1            2609.017857             x(cabinet)   res_con(labor) slack
+     2            2609.017857                x(desk)             x(cabinet)
+     3            2609.017857               x(chair)              makeupJ13
+Initializing dual steep norms . . .
+
+Iteration      Dual Objective            In Variable           Out Variable
+     1            2609.017857        makeupI13 slack              makeupJ16
+Root relaxation solution time = 0.00 sec. (0.03 ticks)
+
+        Nodes                                         Cuts/
+   Node  Left     Objective  IInf  Best Integer    Best Bound    ItCnt     Gap
+
+*     0+    0                          477.5893     7965.6607              --- 
+Found incumbent of value 477.589286 after 0.00 sec. (0.13 ticks)
+*     0+    0                         1796.8750     7965.6607           343.31%
+Found incumbent of value 1796.875000 after 0.01 sec. (0.13 ticks)
+*     0+    0                         2476.0893     7965.6607           221.70%
+Found incumbent of value 2476.089286 after 0.01 sec. (0.13 ticks)
+      0     0     2609.0179     2     2476.0893     2609.0179        3    5.37%
+*     0+    0                         2609.0000     2609.0179             0.00%
+Found incumbent of value 2609.000000 after 0.01 sec. (0.16 ticks)
+      0     0     2609.0179     1     2609.0000      Fract: 1        4    0.00%
+*     0     0      integral     0     2609.0179      Fract: 1        5    0.00%
+Found incumbent of value 2609.017857 after 0.01 sec. (0.23 ticks)
+      0     0        cutoff           2609.0179     2609.0179        5    0.00%
+Elapsed time = 0.01 sec. (0.23 ticks, tree = 0.01 MB)
+
+Gomory fractional cuts applied:  1
+
+Root node processing (before b&c):
+  Real time             =    0.01 sec. (0.23 ticks)
+Parallel b&c, 24 threads:
+  Real time             =    0.00 sec. (0.00 ticks)
+  Sync time (average)   =    0.00 sec.
+  Wait time (average)   =    0.00 sec.
+                          ------------
+Total (root+branch&cut) =    0.01 sec. (0.23 ticks)
+
+--- MIP status (101): integer optimal solution.
+--- Cplex Time: 0.01sec (det. 0.23 ticks)
+
+--- Returning a primal only solution to GAMS (marginals all set to NA).
+--- Fixing integer variables and solving final LP...
+
+Version identifier: 22.1.2.0 | 2024-11-25 | 0edbb82fd
+CPXPARAM_Advance                                 2
+CPXPARAM_Simplex_Display                         2
+CPXPARAM_MIP_Display                             4
+CPXPARAM_MIP_Pool_Capacity                       0
+CPXPARAM_TimeLimit                               9999999999.9689999
+CPXPARAM_MIP_Tolerances_AbsMIPGap                0
+CPXPARAM_MIP_Tolerances_MIPGap                   0
+Tried aggregator 1 time.
+LP Presolve eliminated 14 rows and 18 columns.
+Aggregator did 3 substitutions.
+All rows and columns eliminated.
+Presolve time = 0.00 sec. (0.01 ticks)
+
+--- Fixed MIP status (1): optimal.
+--- Cplex Time: 0.00sec (det. 0.02 ticks)
+
+
+Proven optimal solution
+MIP Solution:         2609.017857    (5 iterations, 0 nodes)
+Final Solve:          2609.017857    (0 iterations)
+
+Best possible:        2609.017857
+Absolute gap:            0.000000
+Relative gap:            0.000000
+
+--- DICOPT: Starting major iteration 4
+--- DICOPT: Setting up next NLP
+
+CONOPT 4         52.4.0 d810124c Jan 14, 2026          WEI x86 64bit/MS Window
+
+--- *** This solver runs with a demo license. No commercial use.
+ 
+ 
+    C O N O P T   version 4.39.0
+    Copyright (C) GAMS Software GmbH
+                  GAMS Development Corporation
+ 
+    Will use up to 4 threads.
+ 
+ 
+    The user model has 4 constraints and 5 variables
+    with 16 Jacobian elements, 4 of which are nonlinear.
+ 
+    Iter Phase   Ninf   Infeasibility   RGmax      NSB   Step  InItr MX OK
+       0   0          9.0178571429E+00 (Input point)
+ 
+    The pre-triangular part of the model has 4 constraints and 5 variables.
+ 
+    Preprocessed model is empty.
+ 
+    Iter Phase   Ninf   Infeasibility   RGmax      NSB   Step  InItr MX OK
+                      0.0000000000E+00 (Full preprocessed model)
+                      0.0000000000E+00 (After scaling)
+ 
+ ** Feasible solution. Value of objective =    2600.00000000
+ 
+    Iter Phase   Ninf     Objective     RGmax      NSB   Step  InItr MX OK
+       1   4          2.6000000000E+03 0.0E+00       0
+ 
+ ** Optimal solution. Reduced gradient less than tolerance.
+ 
+--- DICOPT: Checking convergence
+--- DICOPT: Setting up next MIP
+--- GMO Resort Time 0ms
+--- DICOPT: Log File:
+ Major Major     Objective    CPU time  Itera- Evaluation Solver
+ Step  Iter       Function     (Sec)    tions   Errors
+  NLP    1      2609.01786      0.02        4      0      conopt
+  MIP    1      2609.01786      0.01        4      0      cplex
+  NLP    2      2320.00000<     0.00        1      0      conopt
+  MIP    2      2609.01786      0.00        3      0      cplex
+  NLP    3      2545.00000<     0.00        1      0      conopt
+  MIP    3      2609.01786      0.01        5      0      cplex
+  NLP    4      2600.00000<     0.00        1      0      conopt
+
+IBM ILOG CPLEX   52.4.0 d810124c Jan 14, 2026          WEI x86 64bit/MS Window
+
+*** This solver runs with a demo license. No commercial use.
+--- GMO setup time: 0.00s
+--- GMO memory 0.50 Mb (peak 0.50 Mb)
+--- Dictionary memory 0.00 Mb
+--- Cplex 22.1.2.0 link memory 0.00 Mb (peak 0.00 Mb)
+--- Starting Cplex
+
+Version identifier: 22.1.2.0 | 2024-11-25 | 0edbb82fd
+CPXPARAM_Advance                                 0
+CPXPARAM_MIP_Display                             4
+CPXPARAM_MIP_Pool_Capacity                       0
+CPXPARAM_TimeLimit                               9999999999.9540005
+CPXPARAM_MIP_Tolerances_AbsMIPGap                0
+CPXPARAM_MIP_Tolerances_MIPGap                   0
+Generic callback                                 0x50
+Found incumbent of value 2408.000000 after 0.00 sec. (0.00 ticks)
+Tried aggregator 2 times.
+MIP Presolve eliminated 2 rows and 7 columns.
+MIP Presolve modified 6 coefficients.
+Aggregator did 2 substitutions.
+Reduced MIP has 21 rows, 20 columns, and 70 nonzeros.
+Reduced MIP has 4 binaries, 4 generals, 0 SOSs, and 0 indicators.
+Presolve time = 0.00 sec. (0.07 ticks)
+Probing fixed 0 vars, tightened 5 bounds.
+Probing time = 0.00 sec. (0.01 ticks)
+Tried aggregator 1 time.
+Detecting symmetries...
+MIP Presolve modified 4 coefficients.
+Reduced MIP has 21 rows, 20 columns, and 70 nonzeros.
+Reduced MIP has 4 binaries, 4 generals, 0 SOSs, and 0 indicators.
+Presolve time = 0.00 sec. (0.04 ticks)
+Probing time = 0.00 sec. (0.01 ticks)
+Clique table members: 3.
+MIP emphasis: balance optimality and feasibility.
+MIP search method: dynamic search.
+Parallel mode: deterministic, using up to 24 threads.
+Parallel mode: deterministic, using up to 4 threads for parallel tasks at root LP.
+Tried aggregator 1 time.
+Aggregator did 4 substitutions.
+Reduced LP has 17 rows, 16 columns, and 62 nonzeros.
+Presolve time = 0.00 sec. (0.02 ticks)
+Initializing dual steep norms . . .
+
+Iteration log . . .
+Iteration:     1   Dual objective     =          2609.017857
+Initializing dual steep norms . . .
+
+Iteration log . . .
+Iteration:     1   Dual objective     =          2609.017857
+Root relaxation solution time = 0.00 sec. (0.05 ticks)
+
+        Nodes                                         Cuts/
+   Node  Left     Objective  IInf  Best Integer    Best Bound    ItCnt     Gap
+
+*     0+    0                         2408.0000     7965.6607           230.80%
+Found incumbent of value 2408.000000 after 0.00 sec. (0.20 ticks)
+*     0+    0                         2568.0000     7965.6607           210.19%
+Found incumbent of value 2568.000000 after 0.00 sec. (0.20 ticks)
+      0     0     2609.0179     2     2568.0000     2609.0179        3    1.60%
+*     0+    0                         2581.8000     2609.0179             1.05%
+Found incumbent of value 2581.800000 after 0.00 sec. (0.25 ticks)
+*     0     0      integral     0     2609.0179      Fract: 1        4    0.00%
+Found incumbent of value 2609.017857 after 0.00 sec. (0.30 ticks)
+      0     0        cutoff           2609.0179     2609.0179        4    0.00%
+Elapsed time = 0.01 sec. (0.30 ticks, tree = 0.01 MB)
+
+Gomory fractional cuts applied:  1
+
+Root node processing (before b&c):
+  Real time             =    0.01 sec. (0.30 ticks)
+Parallel b&c, 24 threads:
+  Real time             =    0.00 sec. (0.00 ticks)
+  Sync time (average)   =    0.00 sec.
+  Wait time (average)   =    0.00 sec.
+                          ------------
+Total (root+branch&cut) =    0.01 sec. (0.30 ticks)
+
+--- MIP status (101): integer optimal solution.
+--- Cplex Time: 0.01sec (det. 0.30 ticks)
+
+--- Returning a primal only solution to GAMS (marginals all set to NA).
+--- Fixing integer variables and solving final LP...
+
+Version identifier: 22.1.2.0 | 2024-11-25 | 0edbb82fd
+CPXPARAM_Advance                                 2
+CPXPARAM_MIP_Display                             4
+CPXPARAM_MIP_Pool_Capacity                       0
+CPXPARAM_TimeLimit                               9999999999.9540005
+CPXPARAM_MIP_Tolerances_AbsMIPGap                0
+CPXPARAM_MIP_Tolerances_MIPGap                   0
+Tried aggregator 1 time.
+LP Presolve eliminated 21 rows and 25 columns.
+Aggregator did 4 substitutions.
+All rows and columns eliminated.
+Presolve time = 0.00 sec. (0.02 ticks)
+
+--- Fixed MIP status (1): optimal.
+--- Cplex Time: 0.00sec (det. 0.03 ticks)
+
+
+Proven optimal solution
+MIP Solution:         2609.017857    (4 iterations, 0 nodes)
+Final Solve:          2609.017857    (0 iterations)
+
+Best possible:        2609.017857
+Absolute gap:            0.000000
+Relative gap:            0.000000
+
+--- DICOPT: Starting major iteration 5
+--- DICOPT: Setting up next NLP
+
+CONOPT 4         52.4.0 d810124c Jan 14, 2026          WEI x86 64bit/MS Window
+
+--- *** This solver runs with a demo license. No commercial use.
+ 
+ 
+    C O N O P T   version 4.39.0
+    Copyright (C) GAMS Software GmbH
+                  GAMS Development Corporation
+ 
+    Will use up to 4 threads.
+ 
+ 
+    The user model has 4 constraints and 5 variables
+    with 16 Jacobian elements, 4 of which are nonlinear.
+ 
+    Iter Phase   Ninf   Infeasibility   RGmax      NSB   Step  InItr MX OK
+       0   0          1.0178571429E+00 (Input point)
+ 
+    The pre-triangular part of the model has 4 constraints and 5 variables.
+ 
+    Preprocessed model is empty.
+ 
+    Iter Phase   Ninf   Infeasibility   RGmax      NSB   Step  InItr MX OK
+                      0.0000000000E+00 (Full preprocessed model)
+                      0.0000000000E+00 (After scaling)
+ 
+ ** Feasible solution. Value of objective =    2608.00000000
+ 
+    Iter Phase   Ninf     Objective     RGmax      NSB   Step  InItr MX OK
+       1   4          2.6080000000E+03 0.0E+00       0
+ 
+ ** Optimal solution. Reduced gradient less than tolerance.
+ 
+--- DICOPT: Checking convergence
+--- DICOPT: Setting up next MIP
+--- GMO Resort Time 0ms
+--- DICOPT: Log File:
+ Major Major     Objective    CPU time  Itera- Evaluation Solver
+ Step  Iter       Function     (Sec)    tions   Errors
+  NLP    1      2609.01786      0.02        4      0      conopt
+  MIP    1      2609.01786      0.01        4      0      cplex
+  NLP    2      2320.00000<     0.00        1      0      conopt
+  MIP    2      2609.01786      0.00        3      0      cplex
+  NLP    3      2545.00000<     0.00        1      0      conopt
+  MIP    3      2609.01786      0.01        5      0      cplex
+  NLP    4      2600.00000<     0.00        1      0      conopt
+  MIP    4      2609.01786      0.01        4      0      cplex
+  NLP    5      2608.00000<     0.02        1      0      conopt
+
+IBM ILOG CPLEX   52.4.0 d810124c Jan 14, 2026          WEI x86 64bit/MS Window
+
+*** This solver runs with a demo license. No commercial use.
+--- GMO setup time: 0.00s
+--- GMO memory 0.51 Mb (peak 0.51 Mb)
+--- Dictionary memory 0.00 Mb
+--- Cplex 22.1.2.0 link memory 0.00 Mb (peak 0.00 Mb)
+--- Starting Cplex
+
+Version identifier: 22.1.2.0 | 2024-11-25 | 0edbb82fd
+CPXPARAM_Advance                                 0
+CPXPARAM_MIP_Display                             4
+CPXPARAM_MIP_Pool_Capacity                       0
+CPXPARAM_TimeLimit                               9999999999.9230003
+CPXPARAM_MIP_Tolerances_AbsMIPGap                0
+CPXPARAM_MIP_Tolerances_MIPGap                   0
+Generic callback                                 0x50
+Found incumbent of value 2311.200000 after 0.00 sec. (0.00 ticks)
+Tried aggregator 2 times.
+MIP Presolve eliminated 2 rows and 3 columns.
+MIP Presolve modified 8 coefficients.
+Aggregator did 1 substitutions.
+Reduced MIP has 30 rows, 33 columns, and 110 nonzeros.
+Reduced MIP has 6 binaries, 4 generals, 0 SOSs, and 0 indicators.
+Presolve time = 0.00 sec. (0.09 ticks)
+Probing fixed 0 vars, tightened 8 bounds.
+Probing time = 0.00 sec. (0.02 ticks)
+Tried aggregator 1 time.
+Detecting symmetries...
+MIP Presolve modified 6 coefficients.
+Reduced MIP has 30 rows, 33 columns, and 110 nonzeros.
+Reduced MIP has 6 binaries, 4 generals, 0 SOSs, and 0 indicators.
+Presolve time = 0.00 sec. (0.06 ticks)
+Probing time = 0.00 sec. (0.02 ticks)
+Clique table members: 9.
+MIP emphasis: balance optimality and feasibility.
+MIP search method: dynamic search.
+Parallel mode: deterministic, using up to 24 threads.
+Parallel mode: deterministic, using up to 4 threads for parallel tasks at root LP.
+Tried aggregator 1 time.
+LP Presolve eliminated 0 rows and 5 columns.
+Aggregator did 7 substitutions.
+Reduced LP has 23 rows, 21 columns, and 83 nonzeros.
+Presolve time = 0.00 sec. (0.03 ticks)
+Initializing dual steep norms . . .
+
+Iteration log . . .
+Iteration:     1   Dual objective     =          2609.017857
+Initializing dual steep norms . . .
+
+Iteration log . . .
+Iteration:     1   Dual objective     =          2609.017857
+Root relaxation solution time = 0.00 sec. (0.08 ticks)
+
+        Nodes                                         Cuts/
+   Node  Left     Objective  IInf  Best Integer    Best Bound    ItCnt     Gap
+
+*     0+    0                         2311.2000                           0.00%
+Found incumbent of value 2311.200000 after 0.00 sec. (0.31 ticks)
+      0     0     2609.0179     2     2311.2000     2609.0179        4   12.89%
+*     0+    0                         2582.2000     2609.0179             1.04%
+Found incumbent of value 2582.200000 after 0.00 sec. (0.39 ticks)
+*     0     0      integral     0     2609.0179      Fract: 1        5    0.00%
+Found incumbent of value 2609.017857 after 0.00 sec. (0.47 ticks)
+      0     0        cutoff           2609.0179     2609.0179        5    0.00%
+Elapsed time = 0.02 sec. (0.47 ticks, tree = 0.01 MB)
+
+Gomory fractional cuts applied:  1
+
+Root node processing (before b&c):
+  Real time             =    0.02 sec. (0.47 ticks)
+Parallel b&c, 24 threads:
+  Real time             =    0.00 sec. (0.00 ticks)
+  Sync time (average)   =    0.00 sec.
+  Wait time (average)   =    0.00 sec.
+                          ------------
+Total (root+branch&cut) =    0.02 sec. (0.47 ticks)
+
+--- MIP status (101): integer optimal solution.
+--- Cplex Time: 0.02sec (det. 0.47 ticks)
+
+--- Returning a primal only solution to GAMS (marginals all set to NA).
+--- Fixing integer variables and solving final LP...
+
+Version identifier: 22.1.2.0 | 2024-11-25 | 0edbb82fd
+CPXPARAM_Advance                                 2
+CPXPARAM_MIP_Display                             4
+CPXPARAM_MIP_Pool_Capacity                       0
+CPXPARAM_TimeLimit                               9999999999.9230003
+CPXPARAM_MIP_Tolerances_AbsMIPGap                0
+CPXPARAM_MIP_Tolerances_MIPGap                   0
+Tried aggregator 1 time.
+LP Presolve eliminated 28 rows and 32 columns.
+Aggregator did 5 substitutions.
+All rows and columns eliminated.
+Presolve time = 0.00 sec. (0.02 ticks)
+
+--- Fixed MIP status (1): optimal.
+--- Cplex Time: 0.00sec (det. 0.03 ticks)
+
+
+Proven optimal solution
+MIP Solution:         2609.017857    (5 iterations, 0 nodes)
+Final Solve:          2609.017857    (0 iterations)
+
+Best possible:        2609.017857
+Absolute gap:            0.000000
+Relative gap:            0.000000
+
+--- DICOPT: Starting major iteration 6
+--- DICOPT: Setting up next NLP
+
+CONOPT 4         52.4.0 d810124c Jan 14, 2026          WEI x86 64bit/MS Window
+
+--- *** This solver runs with a demo license. No commercial use.
+ 
+ 
+    C O N O P T   version 4.39.0
+    Copyright (C) GAMS Software GmbH
+                  GAMS Development Corporation
+ 
+    Will use up to 4 threads.
+ 
+ 
+    The user model has 4 constraints and 5 variables
+    with 16 Jacobian elements, 4 of which are nonlinear.
+ 
+    Iter Phase   Ninf   Infeasibility   RGmax      NSB   Step  InItr MX OK
+       0   0          1.7857142857E-02 (Input point)
+ 
+    The pre-triangular part of the model has 4 constraints and 5 variables.
+ 
+    Preprocessed model is empty.
+ 
+    Iter Phase   Ninf   Infeasibility   RGmax      NSB   Step  InItr MX OK
+                      0.0000000000E+00 (Full preprocessed model)
+                      0.0000000000E+00 (After scaling)
+ 
+ ** Feasible solution. Value of objective =    2609.00000000
+ 
+    Iter Phase   Ninf     Objective     RGmax      NSB   Step  InItr MX OK
+       1   4          2.6090000000E+03 0.0E+00       0
+ 
+ ** Optimal solution. Reduced gradient less than tolerance.
+ 
+--- DICOPT: Checking convergence
+--- DICOPT: Setting up next MIP
+--- GMO Resort Time 0ms
+--- DICOPT: Log File:
+ Major Major     Objective    CPU time  Itera- Evaluation Solver
+ Step  Iter       Function     (Sec)    tions   Errors
+  NLP    1      2609.01786      0.02        4      0      conopt
+  MIP    1      2609.01786      0.01        4      0      cplex
+  NLP    2      2320.00000<     0.00        1      0      conopt
+  MIP    2      2609.01786      0.00        3      0      cplex
+  NLP    3      2545.00000<     0.00        1      0      conopt
+  MIP    3      2609.01786      0.01        5      0      cplex
+  NLP    4      2600.00000<     0.00        1      0      conopt
+  MIP    4      2609.01786      0.01        4      0      cplex
+  NLP    5      2608.00000<     0.02        1      0      conopt
+  MIP    5      2609.01786      0.02        5      0      cplex
+  NLP    6      2609.00000<     0.00        1      0      conopt
+
+IBM ILOG CPLEX   52.4.0 d810124c Jan 14, 2026          WEI x86 64bit/MS Window
+
+*** This solver runs with a demo license. No commercial use.
+--- GMO setup time: 0.00s
+--- GMO memory 0.51 Mb (peak 0.51 Mb)
+--- Dictionary memory 0.00 Mb
+--- Cplex 22.1.2.0 link memory 0.00 Mb (peak 0.01 Mb)
+--- Starting Cplex
+
+Version identifier: 22.1.2.0 | 2024-11-25 | 0edbb82fd
+CPXPARAM_Advance                                 0
+CPXPARAM_MIP_Display                             4
+CPXPARAM_MIP_Pool_Capacity                       0
+CPXPARAM_TimeLimit                               9999999999.9069996
+CPXPARAM_MIP_Tolerances_AbsMIPGap                0
+CPXPARAM_MIP_Tolerances_MIPGap                   0
+Generic callback                                 0x50
+Found incumbent of value 2261.200000 after 0.00 sec. (0.00 ticks)
+Tried aggregator 2 times.
+MIP Presolve eliminated 2 rows and 3 columns.
+MIP Presolve modified 10 coefficients.
+Aggregator did 1 substitutions.
+Reduced MIP has 38 rows, 41 columns, and 137 nonzeros.
+Reduced MIP has 8 binaries, 4 generals, 0 SOSs, and 0 indicators.
+Presolve time = 0.00 sec. (0.10 ticks)
+Probing fixed 0 vars, tightened 12 bounds.
+Probing time = 0.00 sec. (0.04 ticks)
+Tried aggregator 1 time.
+Detecting symmetries...
+MIP Presolve modified 8 coefficients.
+Reduced MIP has 38 rows, 41 columns, and 137 nonzeros.
+Reduced MIP has 8 binaries, 4 generals, 0 SOSs, and 0 indicators.
+Presolve time = 0.00 sec. (0.07 ticks)
+Probing time = 0.00 sec. (0.04 ticks)
+Clique table members: 18.
+MIP emphasis: balance optimality and feasibility.
+MIP search method: dynamic search.
+Parallel mode: deterministic, using up to 24 threads.
+Parallel mode: deterministic, using up to 4 threads for parallel tasks at root LP.
+Tried aggregator 1 time.
+LP Presolve eliminated 0 rows and 6 columns.
+Aggregator did 8 substitutions.
+Reduced LP has 30 rows, 27 columns, and 115 nonzeros.
+Presolve time = 0.00 sec. (0.03 ticks)
+Initializing dual steep norms . . .
+
+Iteration log . . .
+Iteration:     1   Scaled dual infeas =            64.000000
+Iteration:     5   Dual objective     =          2614.333333
+Initializing dual steep norms . . .
+
+Iteration log . . .
+Iteration:     1   Dual objective     =          2609.017857
+Root relaxation solution time = 0.00 sec. (0.12 ticks)
+
+        Nodes                                         Cuts/
+   Node  Left     Objective  IInf  Best Integer    Best Bound    ItCnt     Gap
+
+*     0+    0                         2261.2000                           0.00%
+Found incumbent of value 2261.200000 after 0.00 sec. (0.43 ticks)
+      0     0     2609.0179     1     2261.2000     2609.0179       12   15.38%
+*     0+    0                         2609.0179     2609.0179             0.00%
+Found incumbent of value 2609.017857 after 0.00 sec. (0.52 ticks)
+      0     0        cutoff           2609.0179     2609.0179       12    0.00%
+Elapsed time = 0.00 sec. (0.53 ticks, tree = 0.01 MB)
+
+Root node processing (before b&c):
+  Real time             =    0.00 sec. (0.53 ticks)
+Parallel b&c, 24 threads:
+  Real time             =    0.00 sec. (0.00 ticks)
+  Sync time (average)   =    0.00 sec.
+  Wait time (average)   =    0.00 sec.
+                          ------------
+Total (root+branch&cut) =    0.00 sec. (0.53 ticks)
+
+--- MIP status (101): integer optimal solution.
+--- Cplex Time: 0.00sec (det. 0.53 ticks)
+
+--- Returning a primal only solution to GAMS (marginals all set to NA).
+--- Fixing integer variables and solving final LP...
+
+Version identifier: 22.1.2.0 | 2024-11-25 | 0edbb82fd
+CPXPARAM_Advance                                 2
+CPXPARAM_MIP_Display                             4
+CPXPARAM_MIP_Pool_Capacity                       0
+CPXPARAM_TimeLimit                               9999999999.9069996
+CPXPARAM_MIP_Tolerances_AbsMIPGap                0
+CPXPARAM_MIP_Tolerances_MIPGap                   0
+Tried aggregator 1 time.
+LP Presolve eliminated 35 rows and 39 columns.
+Aggregator did 6 substitutions.
+All rows and columns eliminated.
+Presolve time = 0.00 sec. (0.02 ticks)
+
+--- Fixed MIP status (1): optimal.
+--- Cplex Time: 0.00sec (det. 0.04 ticks)
+
+
+Proven optimal solution
+MIP Solution:         2609.017857    (12 iterations, 0 nodes)
+Final Solve:          2609.017857    (0 iterations)
+
+Best possible:        2609.017857
+Absolute gap:            0.000000
+Relative gap:            0.000000
+
+--- DICOPT: Starting major iteration 7
+--- DICOPT: Setting up next NLP
+
+CONOPT 4         52.4.0 d810124c Jan 14, 2026          WEI x86 64bit/MS Window
+
+--- *** This solver runs with a demo license. No commercial use.
+ 
+ 
+    C O N O P T   version 4.39.0
+    Copyright (C) GAMS Software GmbH
+                  GAMS Development Corporation
+ 
+    Will use up to 4 threads.
+ 
+ 
+    The user model has 4 constraints and 5 variables
+    with 16 Jacobian elements, 4 of which are nonlinear.
+ 
+    Iter Phase   Ninf   Infeasibility   RGmax      NSB   Step  InItr MX OK
+       0   0          2.6901785714E+02 (Input point)
+ 
+    The pre-triangular part of the model has 4 constraints and 5 variables.
+ 
+    Preprocessed model is empty.
+ 
+    Iter Phase   Ninf   Infeasibility   RGmax      NSB   Step  InItr MX OK
+                      0.0000000000E+00 (Full preprocessed model)
+                      0.0000000000E+00 (After scaling)
+ 
+ ** Feasible solution. Value of objective =    2340.00000000
+ 
+    Iter Phase   Ninf     Objective     RGmax      NSB   Step  InItr MX OK
+       1   4          2.3400000000E+03 0.0E+00       0
+ 
+ ** Optimal solution. Reduced gradient less than tolerance.
+ 
+--- DICOPT: Checking convergence
+--- DICOPT: Search stopped on worsening of NLP subproblems
+--- DICOPT: Log File:
+ Major Major     Objective    CPU time  Itera- Evaluation Solver
+ Step  Iter       Function     (Sec)    tions   Errors
+  NLP    1      2609.01786      0.02        4      0      conopt
+  MIP    1      2609.01786      0.01        4      0      cplex
+  NLP    2      2320.00000<     0.00        1      0      conopt
+  MIP    2      2609.01786      0.00        3      0      cplex
+  NLP    3      2545.00000<     0.00        1      0      conopt
+  MIP    3      2609.01786      0.01        5      0      cplex
+  NLP    4      2600.00000<     0.00        1      0      conopt
+  MIP    4      2609.01786      0.01        4      0      cplex
+  NLP    5      2608.00000<     0.02        1      0      conopt
+  MIP    5      2609.01786      0.02        5      0      cplex
+  NLP    6      2609.00000<     0.00        1      0      conopt
+  MIP    6      2609.01786      0.00       12      0      cplex
+  NLP    7      2340.00000      0.02        1      0      conopt
+--- DICOPT: Terminating...
+--- DICOPT: Stopped on NLP worsening
+
+      The search was stopped because the objective function
+      of the NLP subproblems started to deteriorate.
+
+--- DICOPT: Best integer solution found: 2609.000000
+--- Reading solution for model factory_nlp
+--- Executing after solve: elapsed 0:00:00.345
+--- �Ҿ�3.0.gms(58) 4 Mb
+*** Status: Normal completion
+--- Job �Ҿ�3.0.gms Stop 01/27/26 23:14:17 elapsed 0:00:00.346

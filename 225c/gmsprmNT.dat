@@ -1,0 +1,11 @@
+Input=furtrue4.1.gms
+PageSize=0
+ScrDir=225c
+SysDir=D:\Software\GAMS\52
+ScriptNext=225c\gamsnext.cmd
+LogOption=3
+AppendLog=1
+ErrMsg=1
+ErrorLog=99
+IDE=1
+LstTitleLeftAligned=1

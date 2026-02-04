@@ -1,0 +1,188 @@
+GAMS 52.4.0  d810124c Jan 14, 2026          WEX-WEI x86 64bit/MS Windows - 01/27/26 22:26:30 Page 1
+G e n e r a l   A l g e b r a i c   M o d e l i n g   S y s t e m
+C o m p i l a t i o n
+
+
+   2  *1.set集合，定义的索引
+   3  Set
+   4      i "产品集合" / chair,desk,cabinet,shelf /
+   5      j "资源集合" /wood,labor,metal /;
+   6  *2.parameter
+   7  Parameter
+   8      price(i) "每种产品的利润"
+   9      /chair   30
+  10       desk   60
+  11       cabinet 80
+  12       shelf    40/
+  13   
+  14      limit(j) "每种资源的库存上限"
+  15      /wood   100
+  16       labor  80
+  17       metal  50/;
+  18  *3.Table(二维数组，矩阵)
+  19  *行是资源j，列是产品i
+  20  Table usage(j,i) "生产单位产品需要消耗的资源"
+  21          chair   desk    cabinet    shelf
+  22  wood      1      3          4       2
+  23  labor     1      2          3       2
+  24  metal     0      1          2       1;
+  25  *4.Variable
+  26  Positive Variable x(i);// 现在是一个数组：x('chair'),
+  27  Variable z;
+  28  *5.equations
+  29  equations
+  30      obj_func    "目标函数"
+  31      res_con(j)  "资源约束";
+  32  * ---核心逻辑开始---
+  33  *目标：总利润=Sum(所有产品i,价格*产量)
+  34  obj_func.. z =e= sum(i,price(i)*x(i));
+  35   
+  36  *约束：对于当前资源j,所有产品消耗总额《=资源上线
+  37  * sum(i,Usage(j,i)*x(i)),遍历所有产品i,(累加（消耗*产量）)
+  38  res_con(j)..sum(i,usage(j,i)*x(i)) =l= limit(j);
+  39  *核心逻辑结束
+  40  Model factory2 /all/
+  41  *加上这个，.lst文件更加清爽
+  42  Option limrow = 0,limcol = 0;
+  43  solve factory2 using lp maximizing z;
+  44  Display x.l,z.l;
+  45   
+  46   
+  47   
+  48   
+  49   
+  50   
+  51   
+  52   
+  53   
+  54   
+  55   
+  56   
+  57   
+  58   
+  59   
+  60   
+  61   
+  62   
+  63   
+  64   
+  65   
+  66   
+  67   
+  68   
+  69   
+
+
+COMPILATION TIME     =        0.000 SECONDS      3 MB  52.4.0 d810124c WEX-WEI
+GAMS 52.4.0  d810124c Jan 14, 2026          WEX-WEI x86 64bit/MS Windows - 01/27/26 22:26:30 Page 2
+G e n e r a l   A l g e b r a i c   M o d e l i n g   S y s t e m
+Range Statistics    SOLVE factory2 Using LP From line 43
+
+
+RANGE STATISTICS (ABSOLUTE NON-ZERO FINITE VALUES)
+
+RHS       [min, max] : [ 5.000E+01, 1.000E+02] - Zero values observed as well
+Bound     [min, max] : [        NA,        NA] - Zero values observed as well
+Matrix    [min, max] : [ 1.000E+00, 8.000E+01]
+
+GAMS 52.4.0  d810124c Jan 14, 2026          WEX-WEI x86 64bit/MS Windows - 01/27/26 22:26:30 Page 3
+G e n e r a l   A l g e b r a i c   M o d e l i n g   S y s t e m
+Model Statistics    SOLVE factory2 Using LP From line 43
+
+
+MODEL STATISTICS
+
+BLOCKS OF EQUATIONS           2     SINGLE EQUATIONS            4
+BLOCKS OF VARIABLES           2     SINGLE VARIABLES            5
+NON ZERO ELEMENTS            16
+
+
+GENERATION TIME      =        0.000 SECONDS      4 MB  52.4.0 d810124c WEX-WEI
+GAMS 52.4.0  d810124c Jan 14, 2026          WEX-WEI x86 64bit/MS Windows - 01/27/26 22:26:30 Page 4
+G e n e r a l   A l g e b r a i c   M o d e l i n g   S y s t e m
+Solution Report     SOLVE factory2 Using LP From line 43
+
+
+               S O L V E      S U M M A R Y
+
+     MODEL   factory2            OBJECTIVE  z
+     TYPE    LP                  DIRECTION  MAXIMIZE
+     SOLVER  CPLEX               FROM LINE  43
+
+**** SOLVER STATUS     1 Normal Completion
+**** MODEL STATUS      1 Optimal
+**** OBJECTIVE VALUE             2400.0000
+
+ RESOURCE USAGE, LIMIT          0.000 10000000000.000
+ ITERATION COUNT, LIMIT         2    2147483647
+*** This solver runs with a demo license. No commercial use.
+--- GMO setup time: 0.00s
+--- GMO memory 0.50 Mb (peak 0.50 Mb)
+--- Dictionary memory 0.00 Mb
+--- Cplex 22.1.2.0 link memory 0.00 Mb (peak 0.00 Mb)
+--- Starting Cplex
+
+
+--- LP status (1): optimal.
+--- Cplex Time: 0.00sec (det. 0.01 ticks)
+
+
+Optimal solution found
+Objective:         2400.000000
+
+
+                           LOWER          LEVEL          UPPER         MARGINAL
+
+---- EQU obj_func            .              .              .             1.0000      
+
+  obj_func  目标函数
+
+---- EQU res_con  资源约束
+
+             LOWER          LEVEL          UPPER         MARGINAL
+
+wood         -INF           80.0000       100.0000          .          
+labor        -INF           80.0000        80.0000        30.0000      
+metal        -INF             .            50.0000          .          
+
+---- VAR x  
+
+               LOWER          LEVEL          UPPER         MARGINAL
+
+chair            .            80.0000        +INF             .          
+desk             .              .            +INF            EPS         
+cabinet          .              .            +INF          -10.0000      
+shelf            .              .            +INF          -20.0000      
+
+                           LOWER          LEVEL          UPPER         MARGINAL
+
+---- VAR z                 -INF         2400.0000        +INF             .          
+
+
+**** REPORT SUMMARY :        0     NONOPT
+                             0 INFEASIBLE
+                             0  UNBOUNDED
+GAMS 52.4.0  d810124c Jan 14, 2026          WEX-WEI x86 64bit/MS Windows - 01/27/26 22:26:30 Page 5
+G e n e r a l   A l g e b r a i c   M o d e l i n g   S y s t e m
+E x e c u t i o n
+
+
+----     44 VARIABLE x.L  
+
+chair 80.000
+
+
+----     44 VARIABLE z.L                   =     2400.000  
+
+
+EXECUTION TIME       =        0.063 SECONDS      4 MB  52.4.0 d810124c WEX-WEI
+
+
+USER: GAMS Demo, for EULA and demo limitations see   G251112+0003Cc-GEN
+      https://www.gams.com/latest/docs/UG%5FLicense.html         DC0000
+
+
+**** FILE SUMMARY
+
+Input      F:\Users\joy\Documents\GAMS\Studio\workspace\�Ҿ߳�2.0.gms
+Output     F:\Users\joy\Documents\GAMS\Studio\workspace\�Ҿ߳�2.0.lst

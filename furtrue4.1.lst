@@ -1,0 +1,227 @@
+GAMS 52.4.0  d810124c Jan 14, 2026          WEX-WEI x86 64bit/MS Windows - 01/28/26 10:56:56 Page 1
+G e n e r a l   A l g e b r a i c   M o d e l i n g   S y s t e m
+C o m p i l a t i o n
+
+
+   2   
+   3  * ==========================================
+   4  * 第一步：定义集合与读入数据
+   5  * ==========================================
+   6  Set
+   7      i   "产品"   / chair, desk, cabinet, shelf /
+   8      j   "资源"   / wood, labor, metal /;
+   9   
+  10  Parameter
+  11      base_profit(i)  "基础利润 (将从Excel读取)";
+  12   
+  13  * --- 读取 Excel ---
+  14  * 这一步你已经很熟悉了
+  17   
+GDXIN   F:\Users\joy\Documents\GAMS\Studio\workspace\data.gdx
+--- LOAD  base_profit = 1:base_profit
+  21   
+  22  * 其他参数我们先暂时手写 (为了省事，实际项目中也可以从Excel读)
+  23  Parameter limit(j) / wood 100, labor 80, metal 50 /;
+  24   
+  25  Table usage(j, i)
+  26             chair   desk   cabinet   shelf
+  27      wood     1      3        4        2
+  28      labor    1      2        3        2
+  29      metal    0      1        2        1 ;
+  30   
+  31  * ==========================================
+  32  * 第二步：建立模型 (复用 Day 3.5 的代码)
+  33  * ==========================================
+  34  Integer Variable x(i);
+  35  Variable z;
+  36   
+  37  * 给个初值，防止NLP报错
+  38  x.l(i) = 10;
+  39   
+  40  Equations obj_func, res_con(j);
+  41   
+  42  * 目标函数：用从 Excel 读进来的 base_profit 参与计算
+  43  obj_func..  z =e= sum(i, (base_profit(i) - 0.2 * x(i)) * x(i));
+  44   
+  45  res_con(j).. sum(i, usage(j,i) * x(i)) =l= limit(j);
+  46   
+  47  Model factory_final /all/;
+  48  Option limrow=0, limcol=0;
+  49   
+  50  * 求解
+  51  Solve factory_final using minlp maximizing z;
+  52   
+  53  * ==========================================
+  54  * 第三步：把结果写回 Excel (新知识！)
+  55  * ==========================================
+  56   
+  57  * 1. 把我们要输出的结果 (x.l 和 z.l) 先打包成一个 GDX 文件
+  58  * results.gdx 是临时文件名
+  59  Execute_Unload 'results.gdx', x.l, z.l;
+  60   
+  61  * 2. 调用 gdxxrw 把 gdx 写回 Excel
+  62  * o=data.xlsx   : 指定输出文件 (Output)
+  63  * var=x.l       : 要写的变量
+  64  * rng=Sheet2!A1 : 写到 Sheet2 的 A1 位置 (哪怕 Sheet2 不存在，它也会自动创建)
+  65  * --- 错误的写法（删掉这些） ---
+  66  * $call "gdxxrw results.gdx o=data.xlsx var=x.l rng=Sheet2!A1"
+  67  * $call "gdxxrw results.gdx o=data.xlsx var=z.l rng=Sheet2!C1"
+  68   
+  69  * --- 正确的写法（用 Execute） ---
+  70  * 注意：Execute 后面要用单引号或双引号把整个命令包起来
+  71  Execute "gdxxrw results.gdx o=data.xlsx var=x.l rng=Sheet2!A1";
+  72  Execute "gdxxrw results.gdx o=data.xlsx var=z.l rng=Sheet2!C1";
+  73   
+  74  display x.l,z.l;
+GAMS 52.4.0  d810124c Jan 14, 2026          WEX-WEI x86 64bit/MS Windows - 01/28/26 10:56:56 Page 2
+G e n e r a l   A l g e b r a i c   M o d e l i n g   S y s t e m
+Include File Summary
+
+
+   SEQ   GLOBAL TYPE      PARENT   LOCAL  INCLVL  FILENAME
+
+     1        1 INPUT          0       0       0  F:\Users\joy\Documents\GAMS\Studio\workspace\furtrue4.1.gms
+     2       15 CALL           1      15       0  gdxxrw data.xlsx par=base_profit rng=Sheet1!A2:B5 rdim=1 cdim=0
+     3       18 GDXIN          1      18       0  F:\Users\joy\Documents\GAMS\Studio\workspace\data.gdx
+
+
+COMPILATION TIME     =        0.672 SECONDS      3 MB  52.4.0 d810124c WEX-WEI
+GAMS 52.4.0  d810124c Jan 14, 2026          WEX-WEI x86 64bit/MS Windows - 01/28/26 10:56:56 Page 3
+G e n e r a l   A l g e b r a i c   M o d e l i n g   S y s t e m
+Range Statistics    SOLVE factory_final Using MINLP From line 51
+
+
+RANGE STATISTICS (ABSOLUTE NON-ZERO FINITE VALUES)
+
+RHS       [min, max] : [ 5.000E+01, 1.000E+02] - Zero values observed as well
+Bound     [min, max] : [        NA,        NA] - Zero values observed as well
+Matrix    [min, max] : [ 1.000E+00, 1.960E+02]
+
+GAMS 52.4.0  d810124c Jan 14, 2026          WEX-WEI x86 64bit/MS Windows - 01/28/26 10:56:56 Page 4
+G e n e r a l   A l g e b r a i c   M o d e l i n g   S y s t e m
+Model Statistics    SOLVE factory_final Using MINLP From line 51
+
+
+MODEL STATISTICS
+
+BLOCKS OF EQUATIONS           2     SINGLE EQUATIONS            4
+BLOCKS OF VARIABLES           2     SINGLE VARIABLES            5
+NON ZERO ELEMENTS            16     NON LINEAR N-Z              4
+CODE LENGTH                  22     CONSTANT POOL              21     DISCRETE VARIABLES          4
+
+
+GENERATION TIME      =        0.000 SECONDS      4 MB  52.4.0 d810124c WEX-WEI
+GAMS 52.4.0  d810124c Jan 14, 2026          WEX-WEI x86 64bit/MS Windows - 01/28/26 10:56:56 Page 5
+G e n e r a l   A l g e b r a i c   M o d e l i n g   S y s t e m
+Solution Report     SOLVE factory_final Using MINLP From line 51
+
+
+               S O L V E      S U M M A R Y
+
+     MODEL   factory_final       OBJECTIVE  z
+     TYPE    MINLP               DIRECTION  MAXIMIZE
+     SOLVER  DICOPT              FROM LINE  51
+
+**** SOLVER STATUS     1 Normal Completion
+**** MODEL STATUS      2 Locally Optimal
+**** OBJECTIVE VALUE             7680.0000
+
+ RESOURCE USAGE, LIMIT          0.015 10000000000.000
+ ITERATION COUNT, LIMIT         2    2147483647
+ EVALUATION ERRORS              0             0
+-------------------------------------------------------------------------------
+Dicopt 2         52.4.0 d810124c Jan 14, 2026          WEI x86 64bit/MS Window
+-------------------------------------------------------------------------------
+*** This solver runs with a demo license. No commercial use.
+--- WARNING: 4 missing bounds on discrete variables.
+---   In an integer cut, DICOPT will assume a bound of +/-1.000000e+04.
+---   You can change this value by setting the option 'infbnd'.
+--- *** This solver runs with a demo license. No commercial use.
+ 
+ 
+    C O N O P T   version 4.39.0
+    Copyright (C) GAMS Software GmbH
+                  GAMS Development Corporation
+ 
+    Will use up to 4 threads.
+ 
+ 
+    The user model has 4 constraints and 5 variables
+    with 16 Jacobian elements, 4 of which are nonlinear.
+    The Hessian of the Lagrangian has 4 elements on the diagonal,
+    0 elements below the diagonal, and 4 nonlinear variables.
+ 
+    The post-triangular part of the model has 1 constraints and variables.
+ 
+    Preprocessed model has 3 constraints and 4 variables
+    with 11 Jacobian elements, 0 of which are nonlinear.
+ 
+ ** Optimal solution. There are no superbasic variables.
+ 
+ 
+ CONOPT time Total                            0.001 seconds
+   of which: Function evaluations             0.000 =  0.0%
+             1st Derivative evaluations       0.000 =  0.0%
+             Interval derivative evals        0.000 =  0.0%
+ 
+--- DICOPT: Relaxed NLP gives integer solution
+
+      The Relaxed NLP gave a solution where all the integer
+      variables have integral values. There is no need to
+      to continue the search.
+
+
+                           LOWER          LEVEL          UPPER         MARGINAL
+
+---- EQU obj_func            .              .              .             1.0000      
+
+---- EQU res_con  
+
+             LOWER          LEVEL          UPPER         MARGINAL
+
+wood         -INF           80.0000       100.0000          .          
+labor        -INF           80.0000        80.0000        92.0000      
+metal        -INF           40.0000        50.0000          .          
+
+---- VAR x  
+
+               LOWER          LEVEL          UPPER         MARGINAL
+
+chair            .              .            +INF          -47.0000      
+desk             .              .            +INF         -124.0000      
+cabinet          .              .            +INF         -196.0000      
+shelf            .            40.0000        +INF            EPS         
+
+                           LOWER          LEVEL          UPPER         MARGINAL
+
+---- VAR z                 -INF         7680.0000        +INF             .          
+
+
+**** REPORT SUMMARY :        0     NONOPT
+                             0 INFEASIBLE
+                             0  UNBOUNDED
+                             0     ERRORS
+GAMS 52.4.0  d810124c Jan 14, 2026          WEX-WEI x86 64bit/MS Windows - 01/28/26 10:56:56 Page 6
+G e n e r a l   A l g e b r a i c   M o d e l i n g   S y s t e m
+E x e c u t i o n
+
+
+----     74 VARIABLE x.L  
+
+shelf 40.000
+
+
+----     74 VARIABLE z.L                   =     7680.000  
+
+
+EXECUTION TIME       =        1.782 SECONDS      4 MB  52.4.0 d810124c WEX-WEI
+
+
+USER: GAMS Demo, for EULA and demo limitations see   G251112+0003Cc-GEN
+      https://www.gams.com/latest/docs/UG%5FLicense.html         DC0000
+
+
+**** FILE SUMMARY
+
+Input      F:\Users\joy\Documents\GAMS\Studio\workspace\furtrue4.1.gms
+Output     F:\Users\joy\Documents\GAMS\Studio\workspace\furtrue4.1.lst

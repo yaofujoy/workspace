@@ -1,0 +1,39 @@
+
+--- Job �Ҿ�4.0.gms Start 01/27/26 23:49:05 52.4.0 d810124c WEX-WEI x86 64bit/MS Windows
+--- Applying:
+    D:\Software\GAMS\52\gmsprmNT.txt
+--- GAMS Parameters defined
+    Input F:\Users\joy\Documents\GAMS\Studio\workspace\�Ҿ�4.0.gms
+    PageSize 0
+    ScrDir F:\Users\joy\Documents\GAMS\Studio\workspace\225a\
+    SysDir D:\Software\GAMS\52\
+    LogOption 3
+    AppendLog 1
+    ErrMsg 1
+    ErrorLog 99
+    IDE 1
+    LstTitleLeftAligned 1
+Licensee: GAMS Demo, for EULA and demo limitations see   G251112+0003Cc-GEN
+          https://www.gams.com/latest/docs/UG%5FLicense.html         DC0000
+          D:\Software\GAMS\52\gamslice.txt
+          c477a4c4-8ac0-401f
+          v:2                                                              
+          Demo license for demonstration and instructional purposes only
+System information: 16 physical cores and 32 Gb physical memory detected
+GAMS 52.4.0   Copyright (C) 1987-2026 GAMS Development. All rights reserved
+--- Starting compilation
+--- �Ҿ�4.0.gms(16) 3 Mb
+--- call gdxxrw data.xlsx par=base_profit rng=Sheet2!A2:B5 rdim=1 cdim=0
+
+GDXXRW           52.4.0 d810124c Jan 14, 2026          WEI x86 64bit/MS Window
+Input file : F:\Users\joy\Documents\GAMS\Studio\workspace\data.xlsx
+Output file: F:\Users\joy\Documents\GAMS\Studio\workspace\data.gdx
+Total time = 500 Ms
+--- �Ҿ�4.0.gms(22) 3 Mb
+--- GDXin=F:\Users\joy\Documents\GAMS\Studio\workspace\data.gdx
+--- GDX File ($gdxIn) F:\Users\joy\Documents\GAMS\Studio\workspace\data.gdx
+--- �Ҿ�4.0.gms(27) 3 Mb
+--- Starting execution: elapsed 0:00:00.587
+--- �Ҿ�4.0.gms(27) 4 Mb
+*** Status: Normal completion
+--- Job �Ҿ�4.0.gms Stop 01/27/26 23:49:05 elapsed 0:00:00.587

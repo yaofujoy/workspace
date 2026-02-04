@@ -1,0 +1,12 @@
+B 3 C o m p i l a t i o n
+B 78 Include File Summary
+B 91 Range Statistics    SOLVE factory_final Using MINLP From line 51
+B 102 Model Statistics    SOLVE factory_final Using MINLP From line 51
+B 116 Solution Report     SOLVE factory_final Using MINLP From line 51
+F 176 obj_func
+F 178 res_con
+G 186 x
+G 197 z
+B 206 E x e c u t i o n
+I 206 x
+I 213 z

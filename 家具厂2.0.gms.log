@@ -1,0 +1,71 @@
+--- Job �Ҿ߳�2.0.gms Start 01/27/26 22:26:30 52.4.0 d810124c WEX-WEI x86 64bit/MS Windows
+--- Applying:
+    D:\Software\GAMS\52\gmsprmNT.txt
+--- GAMS Parameters defined
+    Input F:\Users\joy\Documents\GAMS\Studio\workspace\�Ҿ߳�2.0.gms
+    PageSize 0
+    ScrDir F:\Users\joy\Documents\GAMS\Studio\workspace\225a\
+    SysDir D:\Software\GAMS\52\
+    LogOption 3
+    AppendLog 1
+    ErrMsg 1
+    ErrorLog 99
+    IDE 1
+    LstTitleLeftAligned 1
+Licensee: GAMS Demo, for EULA and demo limitations see   G251112+0003Cc-GEN
+          https://www.gams.com/latest/docs/UG%5FLicense.html         DC0000
+          D:\Software\GAMS\52\gamslice.txt
+          c477a4c4-8ac0-401f
+          v:2                                                              
+          Demo license for demonstration and instructional purposes only
+System information: 16 physical cores and 32 Gb physical memory detected
+GAMS 52.4.0   Copyright (C) 1987-2026 GAMS Development. All rights reserved
+--- Starting compilation
+--- �Ҿ߳�2.0.gms(69) 3 Mb
+--- Starting execution: elapsed 0:00:00.008
+--- �Ҿ߳�2.0.gms(42) 4 Mb
+--- Generating LP model factory2
+--- �Ҿ߳�2.0.gms(43) 4 Mb
+---   4 rows  5 columns  16 non-zeroes
+--- Range statistics (absolute non-zero finite values)
+--- RHS       [min, max] : [ 5.000E+01, 1.000E+02] - Zero values observed as well
+--- Bound     [min, max] : [        NA,        NA] - Zero values observed as well
+--- Matrix    [min, max] : [ 1.000E+00, 8.000E+01]
+--- Executing CPLEX (Solvelink=2): elapsed 0:00:00.013
+
+IBM ILOG CPLEX   52.4.0 d810124c Jan 14, 2026          WEI x86 64bit/MS Window
+
+*** This solver runs with a demo license. No commercial use.
+--- GMO setup time: 0.00s
+--- GMO memory 0.50 Mb (peak 0.50 Mb)
+--- Dictionary memory 0.00 Mb
+--- Cplex 22.1.2.0 link memory 0.00 Mb (peak 0.00 Mb)
+--- Starting Cplex
+
+Version identifier: 22.1.2.0 | 2024-11-25 | 0edbb82fd
+CPXPARAM_Advance                                 0
+CPXPARAM_Simplex_Display                         2
+CPXPARAM_MIP_Display                             4
+CPXPARAM_MIP_Pool_Capacity                       0
+CPXPARAM_MIP_Tolerances_AbsMIPGap                0
+Tried aggregator 1 time.
+LP Presolve eliminated 0 rows and 1 columns.
+Reduced LP has 3 rows, 4 columns, and 11 nonzeros.
+Presolve time = 0.00 sec. (0.00 ticks)
+
+Iteration      Dual Objective            In Variable           Out Variable
+     1  I            0.000000               x(chair)    res_con(wood) slack
+     2            2400.000000    res_con(wood) slack   res_con(labor) slack
+
+--- LP status (1): optimal.
+--- Cplex Time: 0.00sec (det. 0.01 ticks)
+
+
+Optimal solution found
+Objective:         2400.000000
+
+--- Reading solution for model factory2
+--- Executing after solve: elapsed 0:00:00.060
+--- �Ҿ߳�2.0.gms(44) 4 Mb
+*** Status: Normal completion
+--- Job �Ҿ߳�2.0.gms Stop 01/27/26 22:26:30 elapsed 0:00:00.060

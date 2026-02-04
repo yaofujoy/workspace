@@ -1,0 +1,11 @@
+B 3 C o m p i l a t i o n
+B 79 Range Statistics    SOLVE factory2 Using LP From line 43
+B 90 Model Statistics    SOLVE factory2 Using LP From line 43
+B 103 Solution Report     SOLVE factory2 Using LP From line 43
+F 136 obj_func
+F 140 res_con
+G 148 x
+G 159 z
+B 167 E x e c u t i o n
+I 167 x
+I 174 z
